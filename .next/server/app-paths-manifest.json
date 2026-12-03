@@ -1,0 +1,7 @@
+{
+  "/program/page": "app/program/page.js",
+  "/cerita-lainnya/page": "app/cerita-lainnya/page.js",
+  "/prestasi/page": "app/prestasi/page.js",
+  "/tentang/page": "app/tentang/page.js",
+  "/page": "app/page.js"
+}

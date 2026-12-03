@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url(/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/inter-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/inter-latin-500-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/inter-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/inter-latin-700-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/inter-latin-800-normal.woff2) format("woff2");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tema: default TERANG (tidak ikut preferensi sistem). */
+:root {
+  color-scheme: light;
+  --bg: #eef3fa;
+  --surface: #ffffff;
+  --surface2: #dce7f5;
+  --line: #c9d9ee;
+  --text: #0e1b30;
+  --muted: rgba(14, 27, 48, 0.62);
+  --card: #1d4e9b;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050d1d;
+  --surface: #123a75;
+  --surface2: #1d4e9b;
+  --line: rgba(143, 187, 255, 0.22);
+  --text: #f5f6f0;
+  --muted: rgba(245, 246, 240, 0.68);
+  --card: #1d4e9b;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+h1, h2, h3 { letter-spacing: -0.03em; }
+::selection { background: #8fbbff; color: #0e1b30; }
+:focus-visible { outline: 3px solid #2e7be6; outline-offset: 3px; border-radius: 6px; }
+
+/* Override sistem desain preview: label h3 di #spmb tampil 16px regular. */
+#spmb h3 { font-size: 16px !important; font-weight: 400 !important; }
+
+/* Testimoni mobile (≤640px) persis preview: stage mengecil .78 dari atas,
+   langkah offset kartu samping 238px → 158px, scale .76. */
+@media (max-width: 640px) {
+  .testi-stage { transform: scale(.78); transform-origin: center top; margin-bottom: -70px; }
+}
+
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(5,13,29,0.62) 0%, rgba(5,13,29,0.18) 42%, rgba(5,13,29,0.55) 72%, rgba(5,13,29,0.9) 100%);
+}
+.img-fade { background: linear-gradient(180deg, rgba(5,13,29,0) 40%, rgba(5,13,29,0.82) 100%); }
+.footer-overlay { background: linear-gradient(180deg, rgba(5,13,29,0.72) 0%, rgba(5,13,29,0.82) 60%, rgba(5,13,29,0.92) 100%); }
+
+/* Reveal saat scroll, maks ~0.9 dtk; mati total di prefers-reduced-motion */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0ms); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Peta alumni: latar titik-titik */
+.map-dots-bg {
+  background-image: radial-gradient(rgba(46,123,230,0.35) 1.2px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+html[data-theme="dark"] .map-dots-bg {
+  background-image: radial-gradient(rgba(143,187,255,0.35) 1.2px, transparent 1.3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+}
